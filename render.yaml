@@ -1,0 +1,14 @@
+# Код для генерации файла конфигурации Render
+render_yaml_content = """services:
+  - type: web
+    name: animeflow
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/server.py
+    envVars:
+      - key: SENSEI_PORT
+        value: "10000"
+"""
+
+with open("render.yaml", "w", encoding="utf-8") as f:
+    f.write(render_yaml_content)
