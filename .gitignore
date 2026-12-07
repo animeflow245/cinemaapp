@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.kodik_token
+.DS_Store
+Thumbs.db

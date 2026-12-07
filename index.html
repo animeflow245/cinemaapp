@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d15" />
+    <title>Сэнсэй — аниме рядом</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <span class="brand-name">сэнсэй<span class="brand-dot">.</span></span>
+        </div>
+
+        <nav class="side-nav" aria-label="Основная навигация">
+          <p class="nav-label">Главное</p>
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Главная</button>
+          <button class="nav-item" data-view="catalog"><span class="nav-icon">◈</span>Каталог</button>
+          <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span>Новинки</button>
+          <button class="nav-item" data-view="collections"><span class="nav-icon">♧</span>Моя коллекция</button>
+          <p class="nav-label nav-label-spaced">Мои списки</p>
+          <button class="nav-item" data-list="watching"><span class="list-dot watching"></span>Смотрю сейчас <span class="count" id="watchingCount">0</span></button>
+          <button class="nav-item" data-list="planned"><span class="list-dot planned"></span>Буду смотреть <span class="count" id="plannedCount">0</span></button>
+          <button class="nav-item" data-list="watched"><span class="list-dot watched"></span>Просмотрено <span class="count" id="watchedCount">0</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-promo">
+            <div class="promo-glow"></div>
+            <span class="promo-kicker">Текущий сезон</span>
+            <strong id="seasonLabel">—</strong>
+            <button class="text-button" data-view="calendar">Смотреть новинки <span>→</span></button>
+          </div>
+          <button class="nav-item muted"><span class="nav-icon">⚙</span>Настройки</button>
+          <div class="user-card">
+            <div class="avatar">Г</div>
+            <div class="user-info"><strong>Гость</strong><span>История — в этом браузере</span></div>
+            <button class="more-button" aria-label="Дополнительно">•••</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+          <div class="breadcrumb"><span>Сэнсэй</span><i>/</i><b id="breadcrumbTitle">Главная</b></div>
+          <div class="topbar-actions">
+            <label class="search-box" for="searchInput">
+              <span>⌕</span>
+              <input id="searchInput" type="search" placeholder="Найти аниме в каталоге..." autocomplete="off" />
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="icon-button" aria-label="Уведомления">♢</button>
+            <button class="profile-button" aria-label="Локальный профиль"><span class="avatar small">Г</span><span class="profile-chevron">⌄</span></button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="hero" aria-label="Рекомендация каталога">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="pulse"></span> <span id="heroKicker">Каталог</span> <b>·</b> <span id="heroNumber">—</span></div>
+              <h1 id="heroTitle">Загружаем каталог…</h1>
+              <p class="hero-description" id="heroDescription">Получаем тайтлы из AniLiberty и плеер из Kodik.</p>
+              <div class="hero-meta" id="heroMeta"></div>
+              <div class="hero-actions"><button class="primary-button" id="heroPlay" disabled><span>▶</span> Смотреть</button><button class="secondary-button" id="heroAdd" disabled><span>＋</span> В мой список</button></div>
+              <div class="hero-source" id="heroSource"></div>
+            </div>
+            <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+            <div class="hero-fade"></div>
+            <div class="hero-pager"><span class="current" id="heroIndex">—</span><i></i><span id="heroTotal">—</span><button id="heroNext" aria-label="Следующий тайтл" disabled>→</button></div>
+          </section>
+
+          <section class="content-section continue-section" id="continueSection" hidden>
+            <div class="section-heading"><div><span class="section-kicker">История в этом браузере</span><h2>Продолжить просмотр <span class="heading-arrow">↗</span></h2></div><button class="link-button" data-list="watching">Вся история <span>→</span></button></div>
+            <div class="continue-grid" id="continueGrid"></div>
+          </section>
+
+          <section class="content-section">
+            <div class="section-heading"><div><span class="section-kicker">AniLiberty · Kodik</span><h2>Каталог с плеером</h2></div><button class="link-button" data-view="catalog">Весь каталог <span>→</span></button></div>
+            <p class="search-status" id="searchStatus" hidden></p>
+            <div class="anime-grid" id="popularGrid"></div>
+          </section>
+
+          <section class="content-section">
+            <div class="section-heading"><div><span class="section-kicker">Плеер внутри</span><h2>Смотреть сразу <span class="heading-arrow">▶</span></h2></div><span class="section-note">Kodik · без перехода</span></div>
+            <p class="search-status" id="kodikStatus" hidden></p>
+            <div class="anime-grid" id="kodikGrid"></div>
+          </section>
+
+          <section class="content-section release-section" id="releaseSection">
+            <div class="section-heading"><div><span class="section-kicker">Обновления каталога</span><h2>Новинки Kodik</h2></div><button class="link-button" data-view="catalog">Открыть каталог <span>→</span></button></div>
+            <div class="release-layout">
+              <div class="release-feature" id="releaseFeature" hidden>
+                <div class="release-cover" id="releaseCover"></div>
+                <div class="release-feature-copy">
+                  <span class="release-tag" id="releaseTag">Онгоинг</span>
+                  <h3 id="releaseTitle">—</h3>
+                  <p id="releaseMeta"></p>
+                </div>
+                <button class="round-button" id="releasePlay" aria-label="Открыть плеер">→</button>
+              </div>
+              <div class="release-list" id="releaseList"></div>
+            </div>
+          </section>
+
+          <section class="content-section editorial-section">
+            <div class="editorial-card">
+              <div class="editorial-art"><span>META<br /><b>DATA</b></span></div>
+              <div class="editorial-copy">
+                <span class="section-kicker">Как это работает</span>
+                <h2>Метаданные —<br /><em>AniLiberty.</em></h2>
+                <p>Названия, постеры, рейтинги и описания приходят из AniLiberty. Видео отдаёт встроенный плеер Kodik. История просмотра хранится только в этом браузере.</p>
+                <button class="secondary-button" data-view="catalog">Открыть каталог <span>→</span></button>
+              </div>
+            </div>
+            <div class="mini-stat">
+              <span class="stat-icon">◒</span>
+              <strong id="playableCount">—</strong>
+              <span>тайтлов с плеером<br />загружено сейчас</span>
+              <div class="stat-sources"><span>AniLiberty</span><span>Kodik</span></div>
+            </div>
+          </section>
+
+          <footer class="footer"><span>сэнсэй<span class="brand-dot">.</span> — смотри своё</span><span>© <b id="footerYear">2026</b> · AniLiberty · Kodik</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"><span>✓</span><span id="toastText"></span></div>
+    <div class="player-backdrop" id="playerBackdrop" aria-hidden="true">
+      <div class="player-dialog" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+        <div class="player-head">
+          <div><span class="section-kicker">Онлайн-просмотр · Kodik</span><h3 id="playerTitle">Аниме</h3><p id="playerMeta"></p></div>
+          <button class="player-close" id="playerClose" aria-label="Закрыть плеер">×</button>
+        </div>
+        <div class="player-frame-wrap"><iframe id="playerFrame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="origin" title="Плеер Kodik"></iframe></div>
+        <div class="player-foot"><span>Поток предоставляет внешний источник Kodik</span><button class="secondary-button" id="playerExternal">Открыть в новой вкладке ↗</button></div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
